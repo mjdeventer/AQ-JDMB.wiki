@@ -10,3 +10,5 @@ We followed the information from this [site](https://www.raspberrypi-spy.co.uk/2
 * Shutdown and reboot the Pi running:
 `sudo halt` and, after reboot, check the I2C status running: `lsmod | grep i2c_`. If the command list a "i2c_bcmXXXX" device, the module is running correctly.
 
+2. **Connect the hardware**
+
