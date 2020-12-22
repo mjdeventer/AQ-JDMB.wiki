@@ -1,6 +1,6 @@
 Welcome to the AQ-JDMB wiki!
 
-# Teste on:
+###  Tested on:
 * Raspberry Pi 2 Model B
 * Raspberry Pi 4 Model B
 
