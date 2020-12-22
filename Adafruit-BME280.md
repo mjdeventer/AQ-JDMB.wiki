@@ -10,5 +10,17 @@ We followed the information from this [site](https://www.raspberrypi-spy.co.uk/2
 * Shutdown and reboot the Pi running:
 `sudo halt` and, after reboot, check the I2C status running: `lsmod | grep i2c_`. If the command list a "i2c_bcmXXXX" device, the module is running correctly.
 
-2. **Connect the hardware**
+2. **Connecting the hardware**
 
+| Module    | Description | GPIO Header Pin|
+| ----------|:------------|:---------------|
+| VCC       | 3.3 V       | P1-01          |
+| GND       | Ground      | P1-06          |
+| SCL       | I2C SCL     | P1-05          |
+| SDA       | I2C SDA     | P1-03          |
+
+On the BME280 that we used we found other names for the Pin. Instead of SCL and SDA we found SCK and SDI. After a little search we found [here](https://www.reddit.com/r/AskElectronics/comments/8g21wf/what_is_the_difference_between_scl_and_sck/) that SCL "is the clock line for an I2C bus, while SCK is the clock line for SPI communication. The hardware difference is usually SCK is a puch-pull output driven by the master while SCL is an open drain signal pulled low by the master". We assumed that we can use SCL as SCK and SDA as SDI. So far everything worked smoothly. 
+
+3. **Checking hardware address**
+After connecting the BME280 and powering the Raspberry Pi we need to test the hardware connection by running in terminal:
+`i2cdetect -y 1`
