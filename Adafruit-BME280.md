@@ -1,1 +1,1 @@
-Sensor
+The BME280 provides temperature, relative humidty and atmospheric pressure via a I2C interface.
