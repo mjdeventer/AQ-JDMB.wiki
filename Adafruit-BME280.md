@@ -24,3 +24,5 @@ On the BME280 that we used we found other names for the Pin. Instead of SCL and 
 3. **Checking hardware address**
 After connecting the BME280 and powering the Raspberry Pi we need to test the hardware connection by running in terminal:
 `i2cdetect -y 1`
+which in our case gives shows that we have 1 device connected and its address is hex=77
+(which corresponds to 119 in dec).
