@@ -26,3 +26,6 @@ After connecting the BME280 and powering the Raspberry Pi we need to test the ha
 `i2cdetect -y 1`
 which in our case gives shows that we have 1 device connected and its address is hex=77
 (which corresponds to 119 in dec).
+
+4. ** Dowload the BME280 script**
+The python script that we used for this program was created by Matt Hawkins and the code can be downloaded 
