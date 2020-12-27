@@ -28,4 +28,4 @@ which in our case gives shows that we have 1 device connected and its address is
 (which corresponds to 119 in dec).
 
 4. ** Dowload the BME280 script**
-The python script that we used for this program was created by Matt Hawkins and the code can be downloaded 
+The python script that we used for this program was created by Matt Hawkins and the code can be downloaded [here](wget https://bitbucket.org/MattHawkinsUK/rpispy-misc/raw/master/python/bme280.py).
