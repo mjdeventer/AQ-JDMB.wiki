@@ -28,6 +28,16 @@ After connecting the BME280 and powering the Raspberry Pi we need to test the ha
 which in our case gives shows that we have 1 device connected and its address is hex=77
 (which corresponds to 119 in dec).
 
-4. ** Dowload the BME280 script**
+4. **Dowload the BME280 script**
 
-The python script that we used for this program was created by Matt Hawkins and the code can be downloaded [here](https://bitbucket.org/MattHawkinsUK/rpispy-misc/raw/master/python/bme280.py) using `wget`
+The python script that we used for this program was created by Matt Hawkins and the code can be downloaded [here](https://bitbucket.org/MattHawkinsUK/rpispy-misc/raw/master/python/bme280.py) using:
+
+`wget https://bitbucket.org/MattHawkinsUK/rpispy-misc/raw/master/python/bme280.py`
+
+5. **Run the script and pull data from the sensor**
+
+After connecting the hardware to the RaspberryPi and search the correct I2C address we can simply run the script in terminal using:
+
+`python bme280.py`
+
+
