@@ -5,7 +5,7 @@ make sure to install pandas and embedded numpy the proper way on your raspberry,
 **sudo apt-get install python3-pandas **   
 
 ```python
-import time
+import time, serial, struct
 import pandas as pd
 import datetime as dt
 
