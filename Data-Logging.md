@@ -67,6 +67,7 @@ comsds011 = "/dev/ttyUSB0"
 dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM10':[0],'PM25':[0],'Ta':[0],'Pa':[0],'RH':[0]}) 
 
 starttime = time.time()
+starttimestr = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
 loggstep = 3 # in seconds
 i = 0
 while True:
@@ -78,7 +79,7 @@ while True:
     time.sleep(loggstep - ((time.time() - starttime) % loggstep))
     newtime = time.time()
     if (newtime>(starttime + (60*i))):
-        dfaq.to_csv('loggertest.csv')
+        dfaq.to_csv(starttimestr+'_logger.csv')
         print("wrote file")
         i = i+1
 dfaq
