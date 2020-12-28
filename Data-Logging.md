@@ -2,7 +2,7 @@
 we want to call our sensors and store data to a continious DataFrame with a specified time step (frequency) in between samples, e.g. once every 3 seconds:
 
 make sure to install pandas and embedded numpy the proper way on your raspberry, assuming you run python 3 use  
-**sudo apt-get install python3-pandas **   
+**sudo apt-get install python3-pandas**   
 
 ```python
 import time, serial, struct
