@@ -43,4 +43,6 @@ After connecting the hardware to the RaspberryPi and search the correct I2C addr
 This script returns the **Chip ID** and the **Chip Version** via the function `readBME280ID` and the **temperature, relative humidity and pressure**
 via the `readBME280All` function. 
 
+6. **Code for plotting**
+[here ](https://github.com/mjdeventer/AQ-JDMB/blob/main/bme280_graph.py)
 
