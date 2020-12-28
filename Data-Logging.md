@@ -1,5 +1,5 @@
 # Timer in Python
-we want to call our sensors and store data to a continious DataFrame with a specified time step (frequency) in between samples, e.g. once ever 2 seconds:
+we want to call our sensors and store data to a continious DataFrame with a specified time step (frequency) in between samples, e.g. once every 3 seconds:
 ```python
 import time
 
