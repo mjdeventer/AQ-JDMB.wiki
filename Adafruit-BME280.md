@@ -2,6 +2,15 @@
 
 We followed the information from this [site](https://www.raspberrypi-spy.co.uk/2016/07/using-bme280-i2c-temperature-pressure-sensor-in-python/) to setup the sensor correctly on our Raspberry Pis
 
+##### Table of Contents  
+[Headers](#headers)  
+[Emphasis](#emphasis)  
+...snip...    
+<a name="headers"/>
+## Headers
+
+
+
 1. **Before starting we need to configure the I2C interface on the Raspberry Pi**
 
 * This can be done either selecting "Interfacing Option" after opening a Terminal followed by the comand `sudo raspi-config`, or navigating to **Menu>Preferences>Raspberry Pi Configuration** and, under the "Interface" tab, enabling I2C.
