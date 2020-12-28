@@ -1,7 +1,13 @@
 # Timer in Python
 we want to call our sensors and store data to a continious DataFrame with a specified time step (frequency) in between samples, e.g. once every 3 seconds:
+
+make sure to install pandas and embedded numpy the proper way on your raspberry, assuming you run python 3 use  
+**sudo apt-get install python3-pandas **   
+
 ```python
 import time
+import pandas as pd
+import datetime as dt
 
 dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM25':[0],'PM10':[0]}) #preallocating DF for logger storage, adapt to your sensors and readouts
 
