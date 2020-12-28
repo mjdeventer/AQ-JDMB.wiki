@@ -64,7 +64,7 @@ def getsds011(comport):
 
 comsds011 = "/dev/ttyUSB0"
 #dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM25':[0],'PM10':[0]}) #preallocating DF for logger storage, adapt to your sensors and readouts
-dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM10':[0],'Ta':[0],'Pa':[0],'RH':[0]}) 
+dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM10':[0],'PM25':[0],'Ta':[0],'Pa':[0],'RH':[0]}) 
 
 starttime = time.time()
 loggstep = 3 # in seconds
@@ -72,7 +72,7 @@ i = 0
 while True:
     pmout = getsds011(comsds011) #insert function to call any sensor here 
     bmeout = bme.readBME280All()
-    newdata = [{'DateTime':dt.datetime.now(),'PM25':pmout[0],'PM10':pmout[1],'Ta':bmeout[0],'Pa':bmeout[1],'RH':bmeout[2]}]
+    newdata = [{'DateTime':dt.datetime.now(),'PM25':pmout[0],'PM10':pmout[1],'Ta':round(bmeout[0],1),'Pa':round(bmeout[1],3),'RH':round(bmeout[2],1)}]
     dfaq = dfaq.append(newdata,ignore_index = True); del newdata; del pmout; del bmeout
     print("appended new data to Logger DF")
     time.sleep(loggstep - ((time.time() - starttime) % loggstep))
@@ -82,4 +82,5 @@ while True:
         print("wrote file")
         i = i+1
 dfaq
+
 ``` 
