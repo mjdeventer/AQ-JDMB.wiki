@@ -20,4 +20,66 @@ while True:
     print("appended new data to Logger DF")
     time.sleep(loggstep - ((time.time() - starttime) % loggstep))
 ```  
-## need to figure out how to save a DF as .csv once per day
+## work in progress example> Logging into pd DF and exporting as .csv every 1 minute
+```python
+import time, struct
+import pandas as pd
+import serial
+import bme280 as bme
+import datetime as dt
+
+def getsds011(comport):
+    """Opens COM to SDS011 and returns 1 data touple of PM25 and PM10
+    input - string of the comport the SDS011 is connected to
+    output - a 1x2 toubple with [0] entry being pm25 and [1] being pm10"""
+    
+    portflagsds011 = True
+    ser = serial.Serial()
+    ser.port = comport # Set this to your serial port
+    ser.baudrate = 9600
+    ser.open()
+    ser.flushInput()
+    byte, lastbyte = "\x00", b'\xab'
+    while portflagsds011== True:
+        #lastbyte = byte
+        byte = ser.read(size=1); #print(byte)
+        
+        # We got a valid packet header
+        if byte == b'\xc0' and lastbyte == b'\xab':
+        #if lastbyte == "\x00" and byte == b'\xaa':
+            sentence = ser.read(size=8) # Read 8 more bytes
+            readings = struct.unpack('<hhxxcc',sentence) # Decode the packet - little endian, 2 shorts for pm2.5 and pm10, 2 reserved bytes, checksum, message tail
+            
+            pm_25 = readings[0]/10
+            pm_10 = readings[1]/10
+            # ignoring the checksum and message tail
+            
+            print("PM 2.5:",pm_25,"μg/m^3  PM 10:",pm_10,"μg/m^3")
+            lastbyte = readings[3]
+            del readings
+            portflagsds011 = False
+            #ser.flushInput()
+            ser.close()
+            return pm_25, pm_10          
+
+comsds011 = "/dev/ttyUSB0"
+#dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM25':[0],'PM10':[0]}) #preallocating DF for logger storage, adapt to your sensors and readouts
+dfaq = pd.DataFrame({'DateTime':[dt.datetime.now()],'PM10':[0],'Ta':[0],'Pa':[0],'RH':[0]}) 
+
+starttime = time.time()
+loggstep = 3 # in seconds
+i = 0
+while True:
+    pmout = getsds011(comsds011) #insert function to call any sensor here 
+    bmeout = bme.readBME280All()
+    newdata = [{'DateTime':dt.datetime.now(),'PM25':pmout[0],'PM10':pmout[1],'Ta':bmeout[0],'Pa':bmeout[1],'RH':bmeout[2]}]
+    dfaq = dfaq.append(newdata,ignore_index = True); del newdata; del pmout; del bmeout
+    print("appended new data to Logger DF")
+    time.sleep(loggstep - ((time.time() - starttime) % loggstep))
+    newtime = time.time()
+    if (newtime>(starttime + (60*i))):
+        dfaq.to_csv('loggertest.csv')
+        print("wrote file")
+        i = i+1
+dfaq
+``` 
