@@ -3,8 +3,12 @@
 We followed the information from this [site](https://www.raspberrypi-spy.co.uk/2016/07/using-bme280-i2c-temperature-pressure-sensor-in-python/) to setup the sensor correctly on our Raspberry Pis
 
 ## Table of contents
-[Configure I2C](#configure)
-[Connect Hardware](#connect)
+1. [Configure I2C](#configure)
+2. [Connect Hardware](#connect)
+3. [Check Hardware Address](#check)
+4. [Download BME280 Script](#download)
+5. [Run BME280 Script](#run_bme280)
+6. [Plot data](#plot)
 
 <a name="configure"></a>
 ## Before starting we need to configure the I2C interface on the Raspberry Pi 
@@ -26,20 +30,21 @@ We followed the information from this [site](https://www.raspberrypi-spy.co.uk/2
 
 On the BME280 that we used we found other names for the Pin. Instead of SCL and SDA we found SCK and SDI. After a little search we found [here](https://www.reddit.com/r/AskElectronics/comments/8g21wf/what_is_the_difference_between_scl_and_sck/) that SCL "is the clock line for an I2C bus, while SCK is the clock line for SPI communication. The hardware difference is usually SCK is a puch-pull output driven by the master while SCL is an open drain signal pulled low by the master". We assumed that we can use SCL as SCK and SDA as SDI. So far everything worked smoothly. 
 
-3. **Checking hardware address**
-
+<a name="check"></a>
+## Checking hardware address
 After connecting the BME280 and powering the Raspberry Pi we need to test the hardware connection by running in terminal:
 `i2cdetect -y 1`
 which in our case gives shows that we have 1 device connected and its address is hex=77
 (which corresponds to 119 in dec).
 
-4. **Dowload the BME280 script**
-
+<a name="download"></a>
+## Dowload the BME280 script
 The python script that we used for this program was created by Matt Hawkins and the code can be downloaded [here](https://bitbucket.org/MattHawkinsUK/rpispy-misc/raw/master/python/bme280.py) using:
 
 `wget https://bitbucket.org/MattHawkinsUK/rpispy-misc/raw/master/python/bme280.py`
 
-5. **Run the script and pull data from the sensor**
+<a name="run_bme280"></a>
+## Run the script and pull data from the sensor
 
 After connecting the hardware to the RaspberryPi and search the correct I2C address we can simply run the script in terminal using:
 
@@ -48,6 +53,6 @@ After connecting the hardware to the RaspberryPi and search the correct I2C addr
 This script returns the **Chip ID** and the **Chip Version** via the function `readBME280ID` and the **temperature, relative humidity and pressure**
 via the `readBME280All` function. 
 
-6. **Code for plotting**
-[here ](https://github.com/mjdeventer/AQ-JDMB/blob/main/bme280_graph.py)
+<a name="plot"></a>
+## Use the function on the following [link](https://github.com/mjdeventer/AQ-JDMB/blob/main/bme280_graph.py) to plot the data
 
