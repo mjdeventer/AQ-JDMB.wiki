@@ -41,7 +41,7 @@ sudo reboot
 ```python
 sudo systemctl status logger.service
 ```
-### 8 if needed: stop the service
+### if needed: stop the service
 ```python
 sudo logger.service ssh stop 
 ```
