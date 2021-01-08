@@ -3,6 +3,9 @@ we want to call our sensors and store data to a continious DataFrame with a spec
 
 make sure to install pandas and embedded numpy the proper way on your raspberry, assuming you run python 3 use  
 **sudo apt-get install python3-pandas**   
+make sure to install all following dependencies and update:  
+pandas, serial, bme280, influxdb_client
+
 
 ```python
 import time, serial, struct
