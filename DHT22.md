@@ -4,10 +4,7 @@ We followed the information from this [site](https://pimylifeup.com/raspberry-pi
 
 ## Table of contents
 1. [Connect the hardware](#connect)
-2. [Check Hardware Address](#check)
-3. [Download BME280 Script](#download)
-4. [Run BME280 Script](#run_bme280)
-5. [Plot data](#plot)
+2. [Run DHT22 Script](#run_bme280)
 
 <a name="connect"></a> 
 ## Connect the hardware
