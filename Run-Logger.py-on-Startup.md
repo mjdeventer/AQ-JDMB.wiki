@@ -1,5 +1,6 @@
 # We want to run our python data acquisition and logger on powerup of the Pi without the need to attach a keyboard or screen: 
 in the example below, we assume that your python logger is named "**logger.py**"   
+credits to [Matt](https://www.raspberrypi-spy.co.uk/2015/10/how-to-autorun-a-python-script-on-boot-using-systemd/) from raspberrypi-spy
 ### 1. create a service file using the command line editor:  
 
 ```python
