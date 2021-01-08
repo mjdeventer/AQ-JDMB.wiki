@@ -1,23 +1,43 @@
-We want to run our python DAQ on powerup of the Pi  
-therefore we create a service file:  
-``
-[Service]  
-WorkingDirectory=/home/pi/  
-ExecStart=node /home/pi/logger2.py  
-Restart=always  
-StandardOutput=syslog  
-StandardError=syslog  
-SyslogIdentifier=logger2  
-User=root  
-Group=root  
-Environment=NODE_ENV=production  
-[Install]  
-``
-Put that file into /etc/systemd/system/logger2.service  
-Make sure it is readable/writeable/executable by root:  
-`$ sudo cp   propanel.service  /etc/systemd/system/  
-$ sudo chmod u+rwx /etc/systemd/system/propanel.service`
+# We want to run our python data acquisition and logger on powerup of the Pi without the need to attach a keyboard or screen: 
+in the example below, we assume that your python logger is named "**logger.py**"   
+### 1. create a service file using the command line editor:  
 
-test
-test  
-test
+```python
+sudo nano /lib/systemd/system/logger.service
+```  
+  
+### 2. configure the service file:  
+```python
+[Unit]
+Description=Logger Service
+After=multi-user.target
+
+[Service]
+Type=idle
+ExecStart=/usr/bin/python3 /home/pi/logger.py
+
+[Install]
+WantedBy=multi-user.target
+```  
+   
+### 3. exit the command line editor by:  
+[CTRL-X], [Y] then [ENTER]  
+### 4. Set permissions:
+```python
+sudo chmod 644 /lib/systemd/system/logger.service
+```
+### 5. Configure systemd during startup:
+```python
+sudo systemctl daemon-reload
+sudo systemctl enable logger.service
+```
+
+### 6. Reboot the Pi and your custom service should run :
+```python
+sudo reboot
+```
+### 7. check the status of your service using :
+```python
+sudo systemctl status logger.service
+```
+  
