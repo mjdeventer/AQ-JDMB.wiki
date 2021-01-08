@@ -11,7 +11,7 @@ We followed the information from this [site](https://pimylifeup.com/raspberry-pi
 
 <a name="connect"></a> 
 ## Connect the hardware
-The DHT22 sensor is equipped with 3 pins for Power, ground and data.
+The DHT22 sensor is equipped with 3 pins for Power, ground and data. Power and ground pins were connected in parallel to the BME280 pins.
 * Pin 1 (marked with + on the sensor) is connected to the 3,3V
 * Pin 3 (marked with - on the sensor) is connected to the ground
 * Pin 2 (marked with "out") is the data pin and we connected to the GPIO 4 on the Raspberry Pi.
