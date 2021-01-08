@@ -14,4 +14,5 @@ The DHT22 sensor is equipped with 3 pins for Power, ground and data. Power and g
 * Pin 2 (marked with "out") is the data pin and we connected to the GPIO 4 on the Raspberry Pi.
 
 <a name="run_dht22"></a>
+## Run DHT22 Script
 Find the script to test the functionality of the DHT22 sensor [here](https://github.com/mjdeventer/AQ-JDMB/blob/main/DHT22.py)
