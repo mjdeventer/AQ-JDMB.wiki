@@ -16,5 +16,4 @@ Environment=NODE_ENV=production
 Put that file into /etc/systemd/system/logger2.service  
 Make sure it is readable/writeable/executable by root:  
 `$ sudo cp   propanel.service  /etc/systemd/system/  
-
 $ sudo chmod u+rwx /etc/systemd/system/propanel.service`
