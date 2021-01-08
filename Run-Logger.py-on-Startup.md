@@ -45,6 +45,3 @@ sudo systemctl status logger.service
 ```python
 sudo logger.service ssh stop 
 ```
-
-sudo service ssh stop
-  
